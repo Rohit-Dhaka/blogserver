@@ -27,8 +27,7 @@ async function addblog(req, res) {
 
 
 async function getblog(req,res){
-  try{
-    // const blogs = await Blog.find();
+  try{    
      const blogs = await Blog.find().populate('comments.user', 'name email');
     if(!blogs){
       return res.status(404).json({msg:"Blog not founds"})
@@ -89,7 +88,7 @@ async  function likeblog(req,res){
 async function addcomment (req, res) {
   try {
     const { text } = req.body;
-    const userId = req.user._id; // from auth middleware (preferred) OR from req.body.user
+    const userId = req.user._id; 
 
     const blog = await Blog.findById(req.params.id);
     if (!blog) return res.status(404).json({ message: "Blog not found" });
@@ -97,7 +96,7 @@ async function addcomment (req, res) {
     blog.comments.push({ user: userId, text });
     await blog.save();
 
-    // re-fetch with populated user
+    
     const updatedBlog = await Blog.findById(req.params.id).populate('comments.user', 'name email');
 
     res.json({
@@ -116,7 +115,7 @@ async function getcomments(req, res) {
   try {
     const blogid = req.params.id;
 
-    const blog = await Blog.findById(blogid).populate('comments.user', 'name email profile'); // Optional populate if `user` is ref
+    const blog = await Blog.findById(blogid).populate('comments.user', 'name email profile');
 
     if (!blog) {
       return res.status(404).json({ msg: "Blog not found" });
@@ -176,8 +175,8 @@ async function searchblog(req, res) {
     let blogs;
 
     if (search.trim() === '') {
-      // Return all blogs or return empty array if you don't want to return all
-      blogs = await Blog.find(); // or blogs = [];
+      
+      blogs = await Blog.find(); 
     } else {
       blogs = await Blog.find({
         $or: [

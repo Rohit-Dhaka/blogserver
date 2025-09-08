@@ -35,13 +35,7 @@ const blogSchema = new mongoose.Schema(
     category: {
       type: String,
       enum: ["Lifestyle", "Startup", "Technology", "Finance"],
-      required: true,
-      // Startup
-
-      // Technology
-      // Startup
-      // Lifestyle
-      // Finance
+      required: true,    
     },
     status: {
       type: String,
