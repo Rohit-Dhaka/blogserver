@@ -9,6 +9,7 @@ const routes = require('./routes/index.js')
 app.use(express.json())
 app.use(cors())
 app.use('/api/v1', routes)
+"hi"
 
 
 ConnectDb()
