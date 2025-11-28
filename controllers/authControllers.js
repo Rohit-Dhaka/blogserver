@@ -116,4 +116,4 @@ async function getuser (req,res){
     return res.status(500).json({error:"Internal server error "})
   }
 }
-module.exports = { signup, login , getuser  ,updateuser};
+module.exports = { signup, login , getuser  ,updateuser };
