@@ -7,6 +7,7 @@ const ConnectDb = async function() {
     try{
         await mongoose.connect(process.env.URL).then(() =>{
             console.log("App connect to database")
+            // console.log(process.env.PORT)
         })
     }
     catch(error){
@@ -15,3 +16,8 @@ const ConnectDb = async function() {
     }
 }
 module.exports = ConnectDb
+
+// rohitdhaka143
+// Rohit1234db
+
+
